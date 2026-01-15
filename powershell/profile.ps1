@@ -11,8 +11,6 @@ Write-Host "Importing: gsudo"
 Import-Module 'C:\Program Files\gsudo\Current\gsudoModule.psd1'
 
 Write-Host "Initializing: oh-my-posh (v29.0.2)"
-# (@(& 'C:/Users/Jacob/AppData/Local/Programs/oh-my-posh/bin/oh-my-posh.exe' init pwsh --config='C:\terminal\prompt\hanselman.json' --print) -join "`n") | Invoke-Expression
-# & ([ScriptBlock]::Create((oh-my-posh init pwsh --config "C:\dotfiles\pixel-robots.omp.json" --print) -join "`n"))
 oh-my-posh init pwsh --config "C:\dotfiles\oh-my-posh\tokyo.omp.json" | Invoke-Expression
 
 # Write-Host "Importing WSL commands..."

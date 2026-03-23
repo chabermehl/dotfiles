@@ -36,16 +36,6 @@ Register-ArgumentCompleter -Native -CommandName dotnet -ScriptBlock {
     }
 }
 
-# This is an example profile for PSReadLine.
-#
-# This is roughly what I use so there is some emphasis on emacs bindings,
-# but most of these bindings make sense in Windows mode as well.
-# Searching for commands with up/down arrow is really handy.  The
-# option "moves to end" is useful if you want the cursor at the end
-# of the line while cycling through history like it does w/o searching,
-# without that option, the cursor will remain at the position it was
-# when you used up arrow, which can be useful if you forget the exact
-# string you started the search on.
 Write-Host "Initializing: PSReadLine"
 Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
 Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
@@ -73,3 +63,14 @@ Write-Host "Importing: posh-git"
 Import-Module posh-git
 Write-Host "Importing: z"
 Import-Module z
+
+function Invoke-Exif { 
+    exiftool -s -a -e -G5 -api largefilesupport=1 $args | Tee-Object exif-out.txt
+}
+
+function Get-ExifUsage {
+    Write-Host "Base command: exiftool -s -a -e -G5 -api largefilesupport=1"
+    Write-Host "Alias: Invoke-Exif"
+    Write-Host "Usage: Invoke-Exif `"C:\Users\chabermehl\Documents\images\ome-tiff\bif-to-tif.ome.tif`""
+    Write-Host "Writes exiftool output to console and to exif-out.txt. File contents are always overwritten."
+}
